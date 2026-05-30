@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin Panel</title>
+
+<style>
+body{
+    font-family:Arial,sans-serif;
+    background:#f5f7fb;
+    margin:0;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+}
+
+.card{
+    background:white;
+    padding:30px;
+    border-radius:20px;
+    box-shadow:0 10px 30px rgba(0,0,0,.1);
+    width:350px;
+    text-align:center;
+}
+
+input{
+    width:100%;
+    padding:12px;
+    border:1px solid #ddd;
+    border-radius:10px;
+    margin:10px 0;
+    box-sizing:border-box;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:10px;
+    background:#111827;
+    color:white;
+    cursor:pointer;
+}
+
+.error{
+    color:red;
+    margin-top:10px;
+}
+
+#adminPanel{
+    display:none;
+}
+        * {
+            user-select: none;
+        }
+        @font-face {
+            font-family: 'Satoshi-Regular';
+            src: url('{{ url_for("static", filename="fonts/Satoshi-Regular.ttf") }}') format('truetype');
+        }
+        @font-face {
+            font-family: 'Thai';
+            src: url('{{ url_for("static", filename="fonts/ไทย.ttf") }}') format('truetype');
+        }
+        body {
+            font-family: 'Satoshi-Regular', sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        .lang-buttons {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            display: flex;
+            gap: 10px;
+        }
+        .lang-buttons button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 25px;
+            background: #fff;
+            color: #333;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.9em;
+            transition: all 0.3s ease;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+            backdrop-filter: blur(10px);
+        }
+        .lang-buttons button:hover {
+            background: rgba(255, 255, 255, 0.9);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+        }
+        .lang-buttons button.active {
+            background: linear-gradient(135deg, #ff6b35, #e55a2b);
+            color: white;
+            box-shadow: 0 5px 15px rgba(255,107,53,0.3);
+        }
+        .container {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            text-align: center;
+            max-width: 400px;
+            width: 90%;
+        }
+        h1 {
+            color: #333;
+            margin-bottom: 30px;
+            font-size: 2em;
+        }
+        a {
+            text-decoration: none;
+        }
+        button {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 25px;
+            background: linear-gradient(135deg, #ff6b35, #e55a2b);
+            color: white;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(255,107,53,0.3);
+        }
+        button:hover {
+            background: linear-gradient(135deg, #e55a2b, #d14d25);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(255,107,53,0.4);
+        }
+</style>
+</head>
+<body>
+
+<div class="card" id="loginBox">
+    <h2>Admin Access</h2>
+
+    <input type="password" id="password" placeholder="Enter Password">
+
+    <button onclick="login()">Continue</button>
+
+    <div class="error" id="error"></div>
+</div>
+
+<div id="adminPanel">
+    <div class="lang-buttons">
+        <button id="th-btn" onclick="setLanguage('th')">ไทย</button>
+        <button id="en-btn" class="active" onclick="setLanguage('en')">Eng</button>
+    </div>
+    <div class="container">
+        <h1 data-th="แผงควบคุมผู้ดูแลระบบ" data-en="Admin Control Panel">Admin Control Panel</h1>
+        <a href="{{ url_for('admin_food') }}">
+            <button data-th="จัดการรายการอาหาร" data-en="Manage Food Items">Manage Food Items</button>
+        </a>
+        <br><br>
+        <button onclick="logout()">Logout</button>
+    </div>
+</div>
+
+<script>
+const PASSWORD = "83isthebest";
+
+function login(){
+    const input = document.getElementById("password").value;
+
+    if(input === PASSWORD){
+        document.getElementById("loginBox").style.display = "none";
+        document.getElementById("adminPanel").style.display = "block";
+    } else {
+        document.getElementById("error").textContent = "Incorrect password";
+    }
+}
+
+function logout(){
+    document.getElementById("adminPanel").style.display = "none";
+    document.getElementById("loginBox").style.display = "block";
+    document.getElementById("password").value = "";
+}
+</script>
+
+</body>
+</html>
